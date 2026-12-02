@@ -1,0 +1,30 @@
+{% extends 'users/base.html' %}
+{% block title %}{{ tea.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'catalog:tea_list' %}">← До каталогу</a></p>
+<h1>{{ tea.name }}</h1>
+
+<p>
+  <b>{{ tea.price }} грн</b> за {{ tea.weight_grams }} г ·
+  {% if tea.in_stock %}в наявності{% else %}<b>немає в наявності</b>{% endif %}
+</p>
+
+<table>
+  <tr><th>Тип</th><td><a href="{% url 'catalog:tea_list' %}?tea_type={{ tea.tea_type }}">{{ tea.get_tea_type_display }}</a></td></tr>
+  <tr><th>Походження</th><td><a href="{% url 'catalog:origin_detail' tea.origin.pk %}">{{ tea.origin }}</a></td></tr>
+  <tr><th>Спосіб обробки</th><td>{{ tea.get_processing_display }}</td></tr>
+  <tr><th>Ферментація</th><td>{{ tea.get_fermentation_display }}</td></tr>
+  <tr><th>Смакові ноти</th><td>
+    {% for note in tea.flavor_notes.all %}
+      <a href="{% url 'catalog:tea_list' %}?flavor={{ note.name|urlencode }}">{{ note.name }}</a>{% if not forloop.last %}, {% endif %}
+    {% empty %}—{% endfor %}
+  </td></tr>
+</table>
+
+{% if tea.description %}
+<h2>Опис</h2>
+<p>{{ tea.description|linebreaksbr }}</p>
+{% endif %}
+
+{# сюди orders додасть кнопку «Додати в кошик» #}
+{% endblock %}

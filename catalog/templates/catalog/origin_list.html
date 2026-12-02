@@ -1,0 +1,19 @@
+{% extends 'users/base.html' %}
+{% block title %}Регіони походження{% endblock %}
+{% block content %}
+<h1>Регіони походження</h1>
+{% if origins %}
+<table>
+  <tr><th>Країна</th><th>Регіон</th><th>Чаїв у каталозі</th></tr>
+  {% for origin in origins %}
+  <tr>
+    <td><a href="{% url 'catalog:origin_detail' origin.pk %}">{{ origin.country }}</a></td>
+    <td>{{ origin.region|default:"—" }}</td>
+    <td>{{ origin.tea_count }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Регіонів поки немає.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="tea">
+  <a href="{% url 'catalog:tea_detail' tea.pk %}"><b>{{ tea.name }}</b></a>
+  — {{ tea.price }} грн за {{ tea.weight_grams }} г
+  <div class="muted">
+    {{ tea.get_tea_type_display }} · {{ tea.origin }} · ферментація: {{ tea.get_fermentation_display }}
+    {% if not tea.in_stock %} · <b>немає в наявності</b>{% endif %}
+  </div>
+</div>
