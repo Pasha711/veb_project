@@ -17,8 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from catalog.views import tea_list
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('account/', include('users.urls')),
+    path('api/teas/', tea_list, name='tea-list'),
     path('api/', include('users.api_urls')),
 ]
