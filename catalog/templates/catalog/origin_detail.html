@@ -1,0 +1,14 @@
+{% extends 'users/base.html' %}
+{% block title %}{{ origin }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'catalog:origin_list' %}">← Усі регіони</a></p>
+<h1>{{ origin }}</h1>
+{% if origin.description %}<p>{{ origin.description|linebreaksbr }}</p>{% endif %}
+
+<h2>Чай з цього регіону</h2>
+{% for tea in teas %}
+  {% include 'catalog/_tea_card.html' %}
+{% empty %}
+  <p>Зараз у каталозі немає чаю з цього регіону.</p>
+{% endfor %}
+{% endblock %}

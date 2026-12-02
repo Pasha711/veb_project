@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Кабінет{% endblock %} · T-Lab</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; }
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 16px; color: #222; }
     header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 24px; }
     header a { margin-left: 12px; }
     form p { margin: 0 0 12px; }
@@ -17,12 +17,23 @@
     table { border-collapse: collapse; width: 100%; }
     td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }
     button.link { background: none; border: 0; color: #00e; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; margin-left: 12px; }
+    input[type=checkbox] { width: auto; }
+    select { padding: 6px 8px; }
+    fieldset { border: 1px solid #eee; margin: 0 0 12px; }
+    label.inline { display: inline-block; margin: 0 12px 4px 0; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+    .row label { margin: 0; }
+    .tea { padding: 10px 0; border-bottom: 1px solid #eee; }
+    .muted { color: #777; font-size: 14px; }
+    .pager a, .pager span { margin-right: 8px; }
   </style>
 </head>
 <body>
 <header>
   <a href="/" style="margin:0"><b>T-Lab</b></a>
   <nav>
+    <a href="{% url 'catalog:tea_list' %}">Каталог</a>
+    <a href="{% url 'catalog:origin_list' %}">Регіони</a>
     {% if user.is_authenticated %}
       <a href="{% url 'users:profile' %}">{{ user.email }}</a>
       <form method="post" action="{% url 'users:logout' %}" style="display:inline">{% csrf_token %}<button class="link">Вийти</button></form>

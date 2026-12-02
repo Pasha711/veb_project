@@ -1,0 +1,77 @@
+{% extends 'users/base.html' %}
+{% block title %}Каталог чаю{% endblock %}
+{% block content %}
+<h1>Каталог чаю</h1>
+
+<form method="get">
+  <div class="row">
+    <label>Пошук
+      <input type="search" name="search" value="{{ search }}" placeholder="Назва, країна або регіон">
+    </label>
+    <label>Регіон
+      <select name="origin">
+        <option value="">усі</option>
+        {% for origin in origins %}
+          <option value="{{ origin.pk }}" {% if origin.pk|stringformat:"s" in selected.origin %}selected{% endif %}>{{ origin }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Сортування
+      <select name="ordering">
+        {% for value, label in ordering_options %}
+          <option value="{{ value }}" {% if value == ordering %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <fieldset>
+    <legend>Тип чаю</legend>
+    {% for value, label in tea_types %}
+      <label class="inline"><input type="checkbox" name="tea_type" value="{{ value }}" {% if value in selected.tea_type %}checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Спосіб обробки</legend>
+    {% for value, label in processing_choices %}
+      <label class="inline"><input type="checkbox" name="processing" value="{{ value }}" {% if value in selected.processing %}checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Ступінь ферментації</legend>
+    {% for value, label in fermentation_choices %}
+      <label class="inline"><input type="checkbox" name="fermentation" value="{{ value }}" {% if value in selected.fermentation %}checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+  </fieldset>
+
+  {% if flavors %}
+  <fieldset>
+    <legend>Смакові ноти</legend>
+    {% for flavor in flavors %}
+      <label class="inline"><input type="checkbox" name="flavor" value="{{ flavor.name }}" {% if flavor.name in selected.flavor %}checked{% endif %}> {{ flavor.name }}</label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+
+  <button>Застосувати</button>
+  <a href="{% url 'catalog:tea_list' %}" style="margin-left:12px">Скинути фільтри</a>
+</form>
+
+<p class="muted">Знайдено: {{ page.paginator.count }}</p>
+
+{% for tea in page %}
+  {% include 'catalog/_tea_card.html' %}
+{% empty %}
+  <p>За вашим запитом нічого не знайдено.</p>
+{% endfor %}
+
+{% if page.has_other_pages %}
+<p class="pager">
+  {% if page.has_previous %}<a href="?{{ query }}{% if query %}&{% endif %}page={{ page.previous_page_number }}">← Назад</a>{% endif %}
+  <span>Сторінка {{ page.number }} з {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?{{ query }}{% if query %}&{% endif %}page={{ page.next_page_number }}">Далі →</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}
