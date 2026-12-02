@@ -15,7 +15,8 @@ class BonusAccountInline(admin.StackedInline):
 class UserAdmin(BaseUserAdmin):
     add_form = SignUpForm
     ordering = ('email',)
-    list_display = ('email', 'phone', 'first_name', 'last_name', 'is_staff')
+    list_display = ('email', 'phone', 'first_name', 'last_name', 'role', 'is_staff')
+    list_filter = ('role', 'is_staff', 'is_active')
     search_fields = ('email', 'phone', 'first_name', 'last_name')
     inlines = [BonusAccountInline]
 
@@ -26,7 +27,7 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = (
         (None, {'fields': ('email', 'phone', 'password')}),
         ('Особисті дані', {'fields': ('first_name', 'last_name')}),
-        ('Права', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
+        ('Права', {'fields': ('role', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
         ('Дати', {'fields': ('last_login', 'date_joined')}),
     )
     add_fieldsets = (

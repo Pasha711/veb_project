@@ -43,14 +43,20 @@ class UserManager(BaseUserManager):
     def create_superuser(self, email, phone, password=None, **extra):
         extra['is_staff'] = True
         extra['is_superuser'] = True
+        extra['role'] = User.Role.ADMIN
         return self._create_user(email, phone, password, **extra)
 
 
 class User(AbstractUser):
+    class Role(models.TextChoices):
+        CUSTOMER = 'customer', 'покупець'
+        ADMIN = 'admin', 'адміністратор'
+
     # Логін по email, username не потрібен
     username = None
     email = models.EmailField('email', unique=True)
     phone = models.CharField('телефон', max_length=13, unique=True, validators=[phone_validator])
+    role = models.CharField('роль', max_length=16, choices=Role.choices, default=Role.CUSTOMER)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['phone']
@@ -64,6 +70,10 @@ class User(AbstractUser):
     def __str__(self):
         return self.get_full_name() or self.email
 
+    @property
+    def is_admin(self):
+        return self.role == self.Role.ADMIN or self.is_superuser
+
     def save(self, *args, **kwargs):
         self.phone = normalize_phone(self.phone)
         creating = self._state.adding
@@ -73,6 +83,9 @@ class User(AbstractUser):
         else:
             # номер рахунку завжди дорівнює телефону
             BonusAccount.objects.filter(user=self).exclude(number=self.phone).update(number=self.phone)
+            cached = self._state.fields_cache.get('bonus_account')
+            if cached is not None:
+                cached.number = self.phone
 
 
 class BonusAccount(models.Model):
