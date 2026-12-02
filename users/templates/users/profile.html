@@ -1,0 +1,25 @@
+{% extends 'users/base.html' %}
+{% block title %}Особистий кабінет{% endblock %}
+{% block content %}
+<h1>{{ user.get_full_name|default:"Особистий кабінет" }}</h1>
+<p>
+  Email: {{ user.email }}<br>
+  Телефон: {{ user.phone }}
+</p>
+<p><a href="{% url 'users:profile_edit' %}">Змінити дані</a> · <a href="{% url 'users:password_change' %}">Змінити пароль</a></p>
+
+<h2>Бонусний рахунок</h2>
+<p>Рахунок № {{ bonus.number }}<br>Баланс: <b>{{ bonus.balance }}</b> грн</p>
+
+<h2>Мої замовлення</h2>
+{% if orders %}
+<table>
+  <tr><th>№</th><th>Дата</th><th>Сума</th><th>Статус</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o.pk }}</td><td>{{ o.created_at|date:"d.m.Y" }}</td><td>{{ o.total }}</td><td>{{ o.get_status_display }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Замовлень поки немає.</p>
+{% endif %}
+{% endblock %}

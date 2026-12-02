@@ -1,0 +1,11 @@
+{% extends 'users/base.html' %}
+{% block title %}Реєстрація{% endblock %}
+{% block content %}
+<h1>Реєстрація</h1>
+<p>Після реєстрації відкриється бонусний рахунок: 2% з кожної покупки повертаються бонусами, ними можна оплатити до 10% наступного замовлення.</p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button>Зареєструватися</button>
+</form>
+<p>Вже є акаунт? <a href="{% url 'users:login' %}">Увійти</a></p>
+{% endblock %}

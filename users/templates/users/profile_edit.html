@@ -1,0 +1,9 @@
+{% extends 'users/base.html' %}
+{% block title %}Мої дані{% endblock %}
+{% block content %}
+<h1>Мої дані</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button>Зберегти</button> <a href="{% url 'users:profile' %}">Скасувати</a>
+</form>
+{% endblock %}
