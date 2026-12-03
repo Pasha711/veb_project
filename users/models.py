@@ -124,6 +124,16 @@ class BonusAccount(models.Model):
         return amount
 
     @transaction.atomic
+    def refund(self, amount):
+        """Повертає списані бонуси (наприклад, коли замовлення скасовано)."""
+        amount = self._money(amount)
+        acc = BonusAccount.objects.select_for_update().get(pk=self.pk)
+        acc.balance += amount
+        acc.save(update_fields=['balance'])
+        self.balance = acc.balance
+        return amount
+
+    @transaction.atomic
     def accrue(self, purchase_total):
         """Нараховує 2% від суми покупки. Повертає нараховану суму."""
         bonus = self._money(Decimal(purchase_total) * self.ACCRUAL_RATE)
