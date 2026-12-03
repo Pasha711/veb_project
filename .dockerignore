@@ -1,0 +1,10 @@
+.git
+.env
+db.sqlite3
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.DS_Store
+tvenv/
+.tvenv/

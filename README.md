@@ -21,3 +21,30 @@
 - При реєстрації кожному користувачу відкривається бонусний рахунок. Номер рахунку співпадає
 з номером телефону користувача. При покупці на бонусний рахунок зараховуються бонуси в розмірі двух відсотків від суми покупки. При наступній покупці до 10% суми можна оплатити бонусами. 
 - При реєстрації користувач обов'язково вказує свою електронну пошту, на яку надсилається статус його замовлення.
+
+## Запуск
+
+Через Docker (Django + Mailpit для листів):
+
+```
+cp .env.example .env   # вписати свій DJANGO_SECRET_KEY
+docker compose up --build
+docker compose exec web python manage.py seed_catalog
+docker compose exec web python manage.py createsuperuser
+```
+
+- сайт: http://localhost:8000
+- листи (Mailpit): http://localhost:8025
+
+Без Docker:
+
+```
+cp .env.example .env
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Листи друкуються в консоль. Щоб слати їх у Mailpit, запустіть `docker compose up mailpit` і впишіть у `.env` `EMAIL_HOST=localhost`.
+
+Тести: `python manage.py test`
